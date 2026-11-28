@@ -60,14 +60,13 @@ When either button is first pressed, and we transition from state (1) to either 
 
 Our main superloop control flow will repeatedly poll the buttons, compare our current timer counter (if we have one) to a threshold, and change states if any of the above conditions are met.
 
-We have implemented this superloop as a demonstration (`examples/blink-held.rs`), but with the state machine simplified only to blink an LED when button A is held.
+We have implemented this superloop (`examples/blink-held.rs`) with the state machine simplified only to blink an LED when button A is held.
 
 ```rust
 {{#include examples/blink-held.rs}}
 ```
 
-This is still a bit complex. The 10ms loop delay is more
-than adequate to catch button changes.
+This is still a bit complex. The fully worked turn signal example (`examples/turn-signal.rs`) has even more moving parts. The 10ms loop delay is more than adequate to catch button changes.
 
 Superloops work and are often used in embedded systems, but the programmer has to be careful to maintain a high degree of responsiveness to events.  Note how our superloop program is different from the previous simple polling example.  Any state transition step in the superloop as written above should take a fairly small amount of time (e.g. we no longer have delays that could block the processor for long periods of time and cause us to miss any events).  It's not always easy to transform a simple polling program into a superloop where all state transitions are quick and relatively non-blocking, and in these cases, we will have the rely on alternative techniques for handling the different events being executed at the same time.
 
