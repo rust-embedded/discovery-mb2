@@ -8,7 +8,7 @@ retrieve the current output status of port `P0`.
 
 > Subsection 6.8.2.2. OUTSET - Page 145
 
-Let's look at below program. The key to this program is `fn print_out`. This function prints the
+Let's look at the program below. The key to this program is `fn print_out`. This function prints the
 current value in `OUT` to the `RTT` console (`examples/spooky.rs`):
 
 ``` rust
